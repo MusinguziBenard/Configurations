@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>EstatePal remote config</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; color: #e2e8f0; }
+    main { max-width: 40rem; padding: 1.5rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    p { margin: 0.35rem 0; line-height: 1.5; color: #94a3b8; font-size: 0.95rem; }
+    code, a { color: #4ade80; }
+    a { text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    pre {
+      margin-top: 1rem; padding: 1rem; border-radius: 0.75rem;
+      background: #020617; border: 1px solid #1e293b; overflow: auto;
+      font-size: 0.8rem; color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>EstatePal remote configuration</h1>
+    <p>
+      Failover-only config used by the mobile app when the primary API is unreachable.
+      The app reads <a href="./config.json"><code>config.json</code></a> — not this page.
+    </p>
+    <p>
+      Edit <code>config.json</code> in this repository and push; GitHub Pages updates within a minute.
+      Leave version fields equal to the current store build when no update is required.
+      Set <code>noticeMessage</code> only during incidents.
+    </p>
+    <pre id="cfg">Loading config.json…</pre>
+  </main>
+  <script>
+    fetch('./config.json', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => {
+        document.getElementById('cfg').textContent = JSON.stringify(j, null, 2);
+      })
+      .catch((e) => {
+        document.getElementById('cfg').textContent = 'Could not load config.json: ' + e.message;
+      });
+  </script>
+</body>
+</html>
